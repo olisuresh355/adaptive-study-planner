@@ -1,8 +1,8 @@
-package com.studyplanner;
+package com.studyplanner.model;
 
 import java.util.List;
 import java.util.ArrayList;
-
+//to store the information about subject
 public class Subject {
     private String name;
     private double targetScore;
@@ -15,8 +15,8 @@ public class Subject {
         }else{
             this.name = name;
         }
-        if(targetScore < 0 || targetScore > 100)
-            throw new IllegalArgumentException("Target score must be between 0 and 100");
+        if(targetScore <= 0 || targetScore > 100)
+            throw new IllegalArgumentException("Target score must be between 1 and 100");
         this.targetScore = targetScore;
         if(difficulty < 1 || difficulty > 5)
             throw new IllegalArgumentException("Difficulty must be between 1 and 5");

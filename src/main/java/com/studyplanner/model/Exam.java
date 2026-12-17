@@ -1,8 +1,8 @@
-package com.studyplanner;
+package com.studyplanner.model;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-
+//to store data about exam
 public class Exam {
     private Subject subject;
     private LocalDate examDate;
@@ -21,6 +21,6 @@ public class Exam {
         return examDate;
     }
     public long getDaysRemaining() {
-    return ChronoUnit.DAYS.between(LocalDate.now(), examDate);
+    return ChronoUnit.DAYS.between(examDate.now(), examDate);
 }
 }

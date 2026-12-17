@@ -1,4 +1,4 @@
-package com.studyplanner;
+package com.studyplanner.model;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThrows;
@@ -7,6 +7,8 @@ import java.time.Duration;
 import java.time.LocalDateTime;
 
 import org.junit.Test;
+
+import com.studyplanner.model.TimeSlot;
 
 public class TimeSlotTest {
     @Test

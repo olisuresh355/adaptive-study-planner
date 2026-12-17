@@ -1,8 +1,11 @@
-package com.studyplanner;
+package com.studyplanner.model;
 
 import static org.junit.Assert.assertEquals;
 
 import org.junit.Test;
+
+import com.studyplanner.model.Subject;
+
 import java.util.List;
 import static org.junit.Assert.assertThrows;
 

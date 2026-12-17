@@ -1,7 +1,7 @@
-package com.studyplanner;
+package com.studyplanner.model;
 import java.time.Duration;
 import java.time.LocalDateTime;
-
+//to store data about timeslots
 public class TimeSlot {
     private LocalDateTime startDateTime;
     private LocalDateTime endDateTime;

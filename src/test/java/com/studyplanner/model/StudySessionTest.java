@@ -1,8 +1,13 @@
-package com.studyplanner;
+package com.studyplanner.model;
 
 import java.time.LocalDateTime;
 
 import org.junit.Test;
+
+import com.studyplanner.model.StudySession;
+import com.studyplanner.model.Subject;
+import com.studyplanner.model.TimeSlot;
+
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertThrows;
 
@@ -44,7 +49,7 @@ public class StudySessionTest {
         } );
     }
     @Test
-    public void testNulStudySession() {
+    public void testNullTimeSlot() {
         Subject subject = new Subject(
                 "Math",
                 85,

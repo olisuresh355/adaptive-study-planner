@@ -1,4 +1,4 @@
-package com.studyplanner;
+package com.studyplanner.model;
 
 import java.time.DayOfWeek;
 import java.time.Duration;
@@ -8,7 +8,7 @@ import static org.junit.Assert.assertThrows;
 
 import org.junit.Test;
 
-public class AvailibilityTest {
+public class AvailabilityTest {
     @Test
     public void testConstructor() {
         Availability available = new Availability(
@@ -16,8 +16,8 @@ public class AvailibilityTest {
                 LocalTime.of(9, 30),
                 LocalTime.of(12, 30));
         assertEquals(DayOfWeek.FRIDAY, available.getDay());
-        assertEquals(LocalTime.of(9, 30), available.getStartDate());
-        assertEquals(LocalTime.of(12, 30), available.getEndDate());
+        assertEquals(LocalTime.of(9, 30), available.getStartTime());
+        assertEquals(LocalTime.of(12, 30), available.getEndTime());
     }
 
     @Test

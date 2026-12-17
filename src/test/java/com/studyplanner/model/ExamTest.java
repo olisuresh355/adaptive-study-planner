@@ -1,5 +1,5 @@
 
-package com.studyplanner;
+package com.studyplanner.model;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertSame;
@@ -8,6 +8,9 @@ import static org.junit.Assert.assertThrows;
 import java.time.LocalDate;
 
 import org.junit.Test;
+
+import com.studyplanner.model.Exam;
+import com.studyplanner.model.Subject;
 
 public class ExamTest {
 

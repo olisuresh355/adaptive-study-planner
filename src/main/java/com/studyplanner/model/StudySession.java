@@ -1,5 +1,5 @@
-package com.studyplanner;
-
+package com.studyplanner.model;
+//to give a study session according to timeslot
 public class StudySession {
     private Subject subject;
     private TimeSlot timeSlot;
