@@ -9,9 +9,6 @@ import java.time.LocalDate;
 
 import org.junit.Test;
 
-import com.studyplanner.model.Exam;
-import com.studyplanner.model.Subject;
-
 public class ExamTest {
 
     @Test

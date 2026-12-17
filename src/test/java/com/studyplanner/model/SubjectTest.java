@@ -4,8 +4,6 @@ import static org.junit.Assert.assertEquals;
 
 import org.junit.Test;
 
-import com.studyplanner.model.Subject;
-
 import java.util.List;
 import static org.junit.Assert.assertThrows;
 
@@ -86,24 +84,24 @@ public class SubjectTest {
     @Test
     public void testSpaceNameConstructor() {
         assertThrows(IllegalArgumentException.class, () -> {
-            Subject subject1 = new Subject("    ", 85, 5);
+            new Subject("    ", 85, 5);
         });
     }
 
     @Test
     public void testNullNameConstructor() {
         assertThrows(IllegalArgumentException.class, () -> {
-            Subject subject = new Subject(null, 85, 5);
+            new Subject(null, 85, 5);
         });
     }
 
     @Test
     public void testInvalidTargetScoresConstructor() {
         assertThrows(IllegalArgumentException.class, () -> {
-            Subject subject1 = new Subject("Math", -5, 5);
+            new Subject("Math", -5, 5);
         });
         assertThrows(IllegalArgumentException.class, () -> {
-            Subject subject2 = new Subject("Math", 105, 5);
+            new Subject("Math", 105, 5);
         });
     }
 

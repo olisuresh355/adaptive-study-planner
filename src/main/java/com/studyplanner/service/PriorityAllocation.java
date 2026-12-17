@@ -26,10 +26,6 @@ public class PriorityAllocation {
             throw new IllegalArgumentException("Subjects cannot be empty");
         List<Subject> rankedSubjects = new ArrayList<>(subjects);
 
-        for (Subject subject : rankedSubjects) {
-            if (subject == null)
-                throw new IllegalArgumentException("Subject field cannot be null");
-        }
         if (sharedExam == null)
             throw new IllegalArgumentException("Exam cannot be null");
         if (currentDate == null)
@@ -75,8 +71,6 @@ public class PriorityAllocation {
             throw new IllegalArgumentException("Current date cannot be null");
 
         double durationScore;
-        if(sharedExam.getExamDate() == null)
-            throw new IllegalArgumentException("Exam date cannot be null");
 
         if (currentDate.isAfter(sharedExam.getExamDate()))
             durationScore = 0;

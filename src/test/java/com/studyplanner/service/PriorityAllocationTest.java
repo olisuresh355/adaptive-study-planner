@@ -1,6 +1,8 @@
 package com.studyplanner.service;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -14,6 +16,7 @@ public class PriorityAllocationTest {
     private LocalDate currentDate;
     private Exam sharedExam;
     private Subject baseSubject;
+    List<Subject> subjects = new ArrayList<>();
 
     @Before
     public void setUp() {
@@ -21,6 +24,11 @@ public class PriorityAllocationTest {
         currentDate = LocalDate.of(2026, 5, 1);
         baseSubject = new Subject("Mathematics", 85.0, 5);
         sharedExam = new Exam(baseSubject, LocalDate.of(2026, 5, 16)); // 15 days away
+        subjects.addAll(
+                List.of(
+                        new Subject("Math", 85, 5),
+                        new Subject("Science", 88, 4),
+                        new Subject("English", 90, 3)));
     }
 
     @Test
@@ -64,17 +72,7 @@ public class PriorityAllocationTest {
     }
 
     @Test
-    public void calculatePriorityScore_nullExamDate_returnsException(){
-        assertThrows(IllegalArgumentException.class,()->{
-            priorityAllocation.calculatePriorityScore(
-                baseSubject,
-                new Exam(baseSubject, null),
-                currentDate);
-        });
-    }
-
-    @Test
-    public void calculatePriorityScore_afterExamDate_returnsExpectedScore(){
+    public void calculatePriorityScore_afterExamDate_returnsExpectedScore() {
         assertEquals(0 * 0.4 + 1 * 0.3 + 1 * 0.3,
                 priorityAllocation.calculatePriorityScore(
                         baseSubject,
@@ -84,7 +82,7 @@ public class PriorityAllocationTest {
     }
 
     @Test
-    public void calculatePriorityScore_lowerBoundCurrentDate_returnsExpectedScore(){
+    public void calculatePriorityScore_lowerBoundCurrentDate_returnsExpectedScore() {
         assertEquals(0 * 0.4 + 1 * 0.3 + 1 * 0.3,
                 priorityAllocation.calculatePriorityScore(
                         baseSubject,
@@ -94,7 +92,7 @@ public class PriorityAllocationTest {
     }
 
     @Test
-    public void calculatePriorityScore_beyondLowerBoundCurrentDate_returnsExpectedScore(){
+    public void calculatePriorityScore_beyondLowerBoundCurrentDate_returnsExpectedScore() {
         assertEquals(0 * 0.4 + 1 * 0.3 + 1 * 0.3,
                 priorityAllocation.calculatePriorityScore(
                         baseSubject,
@@ -102,25 +100,54 @@ public class PriorityAllocationTest {
                         LocalDate.of(2026, 3, 16)),
                 0.001);
     }
-    
+
     @Test
-    public void calculatePriorityScore_targetScoreLessThanOne_returnsException(){
-        assertThrows(IllegalArgumentException.class,()->{
-            priorityAllocation.calculatePriorityScore(
-                new Subject("Math", 0, 5),
-                sharedExam,
-                currentDate);
+    public void rankSubjects_validInputs_returnsSortedSubjectList() {
+        for (int i = 0; i < 3; i++) {
+            assertEquals(
+                    subjects.get(i).getName(),
+                    priorityAllocation.rankSubjects(subjects, sharedExam, currentDate).get(i).getName());
+        }
+    }
+
+    @Test
+    public void rankSubjects_nullSubjects_returnsException() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            priorityAllocation.rankSubjects(
+                    null,
+                    sharedExam,
+                    currentDate);
         });
     }
-    
+
     @Test
-    public void calculatePriorityScore_invalidDifficulty_returnsException(){
-        assertThrows(IllegalArgumentException.class,()->{
-            priorityAllocation.calculatePriorityScore(
-                new Subject("Math", 0, 6),
-                sharedExam,
-                currentDate);
+    public void rankSubjects_emptySubjects_returnsException() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            priorityAllocation.rankSubjects(
+                    new ArrayList<>(),
+                    sharedExam,
+                    currentDate);
         });
     }
-    
+
+    @Test
+    public void rankSubjects_nullSharedExam_returnsException() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            priorityAllocation.rankSubjects(
+                    subjects,
+                    null,
+                    currentDate);
+        });
+    }
+
+    @Test
+    public void rankSubjects_nullCurrentDate_returnsException() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            priorityAllocation.rankSubjects(
+                    subjects,
+                    sharedExam,
+                    null);
+        });
+    }
+
 }

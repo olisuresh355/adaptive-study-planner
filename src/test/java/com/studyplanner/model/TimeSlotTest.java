@@ -8,8 +8,6 @@ import java.time.LocalDateTime;
 
 import org.junit.Test;
 
-import com.studyplanner.model.TimeSlot;
-
 public class TimeSlotTest {
     @Test
     public void testTimeSlotConstructor() {
